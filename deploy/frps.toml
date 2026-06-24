@@ -1,0 +1,24 @@
+# ============================================================
+# frps.toml —— 放在【云服务器(VPS)】上的服务端配置
+# 作用:接收主机(frpc)的连接,并把客户端到 VPS 的流量转发给主机。
+# 适用 frp v0.52+ (TOML 格式)。下载:https://github.com/fatedier/frp/releases
+# ============================================================
+
+# frpc 连接 frps 用的控制端口(TCP)。客户端不需要知道这个端口。
+bindPort = 7100
+
+# 鉴权令牌:务必改成你自己的随机字符串,主机端 frpc.toml 要填一致的值。
+auth.method = "token"
+auth.token = "asdfasdf"
+
+# (可选)开启 frp 自带的 Web 管理面板,方便查看连接状态。
+# 浏览器访问 http://VPS公网IP:7500 ,用下面的账号密码登录。
+webServer.addr = "0.0.0.0"
+webServer.port = 7500
+webServer.user = "admin"
+webServer.password = "CHANGE_ME_面板密码"
+
+# (可选)限制允许映射的端口范围,避免被滥用。
+allowPorts = [
+  { start = 7000, end = 7010 },
+]

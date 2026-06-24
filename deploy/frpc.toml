@@ -1,0 +1,24 @@
+# ============================================================
+# frpc.toml —— 放在【主机玩家电脑】上的客户端配置
+# 作用:主动连出到 VPS,把本机的五子棋 UDP 端口暴露到 VPS 的公网端口。
+# 主机在游戏里点"创建房间"后,再运行 frpc 即可。
+# ============================================================
+
+# 你的 VPS 公网 IP(填实际地址)
+serverAddr = "你的VPS公网IP"
+# 必须与 frps.toml 的 bindPort 一致
+serverPort = 7100
+
+# 必须与 frps.toml 的 token 完全一致
+auth.method = "token"
+auth.token = "asdfasdf"
+
+# 关键:Godot 的 ENetMultiplayerPeer 走的是 UDP,这里必须用 udp!
+[[proxies]]
+name = "gomoku"
+type = "udp"
+localIP = "127.0.0.1"
+# 主机游戏内监听的端口(与游戏菜单里的端口一致,默认 7000)
+localPort = 7000
+# 暴露到 VPS 上的公网端口,客户端就连"VPS公网IP:这个端口"
+remotePort = 7000
